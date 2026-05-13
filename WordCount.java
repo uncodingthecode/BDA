@@ -124,3 +124,120 @@ public class WordCount {
         );
     }
 }
+
+/*
+
+==============================
+COMMANDS TO RUN MAPREDUCE
+==============================
+
+1. Start Hadoop
+
+start-dfs.sh
+start-yarn.sh
+
+
+2. Check Services
+
+jps
+
+
+3. Create Input File
+
+nano input.txt
+
+
+4. Create HDFS Input Folder
+
+hdfs dfs -mkdir /input
+
+
+5. Remove Old Input File (if exists)
+
+hdfs dfs -rm /input/input.txt
+
+
+6. Upload Input File to HDFS
+
+hdfs dfs -put input.txt /input
+
+
+7. Compile Java Program
+
+javac --release 8 -cp $(hadoop classpath) -d wordcount_classes WordCount.java
+
+
+8. Create Jar File
+
+jar -cvf wordcount.jar -C wordcount_classes/ .
+
+
+9. Remove Old Output Folder
+
+hdfs dfs -rm -r /output
+
+
+10. Run MapReduce Program
+
+hadoop jar wordcount.jar WordCount /input /output
+
+
+11. View Output
+
+hdfs dfs -cat /output/part-r-00000
+
+
+==============================
+COMMON MODIFICATIONS
+==============================
+
+TOP 5 FREQUENT:
+Use:
+map.descendingMap()
+
+if(count == 5)
+
+
+TOP 10 FREQUENT:
+if(count == 10)
+
+
+LEAST 5 FREQUENT:
+Replace:
+map.descendingMap().entrySet()
+
+with:
+map.entrySet()
+
+
+3RD MOST FREQUENT:
+if(count == 3)
+
+
+WORDS OCCURRING MORE THAN 3 TIMES:
+Replace:
+map.put(sum,key.toString());
+
+with:
+
+if(sum > 3)
+{
+    context.write(key,
+        new IntWritable(sum));
+}
+
+and remove cleanup()
+
+
+NORMAL WORDCOUNT:
+Replace:
+map.put(sum,key.toString());
+
+with:
+
+context.write(key,
+    new IntWritable(sum));
+
+and remove cleanup()
+
+*/
